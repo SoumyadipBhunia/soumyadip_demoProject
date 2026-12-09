@@ -59,3 +59,21 @@ in SYSTEMPATH\Database\MySQLi\Connection.php on line 331.
 13 SYSTEMPATH\Boot.php(461): CodeIgniter\CLI\Console->run()
 14 SYSTEMPATH\Boot.php(183): CodeIgniter\Boot::runCommand(Object(CodeIgniter\CLI\Console))
 15 ROOTPATH\spark(87): CodeIgniter\Boot::bootSpark(Object(Config\Paths))
+CRITICAL - 2026-12-09 13:33:56 --> ErrorException: Undefined variable $route
+[Method: CLI, Route: migrate]
+in APPPATH\Config\Routes.php on line 14.
+ 1 APPPATH\Config\Routes.php(14): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $route', 'C:\\laragon\\www\\soumyadip_demoProject\\app\\Config\\Routes.php', 14)
+ 2 SYSTEMPATH\Router\RouteCollection.php(393): require('C:\\laragon\\www\\soumyadip_demoProject\\app\\Config\\Routes.php')
+ 3 SYSTEMPATH\CLI\Console.php(39): CodeIgniter\Router\RouteCollection->loadRoutes()
+ 4 SYSTEMPATH\Boot.php(461): CodeIgniter\CLI\Console->run()
+ 5 SYSTEMPATH\Boot.php(183): CodeIgniter\Boot::runCommand(Object(CodeIgniter\CLI\Console))
+ 6 ROOTPATH\spark(87): CodeIgniter\Boot::bootSpark(Object(Config\Paths))
+CRITICAL - 2026-12-09 13:34:25 --> ErrorException: Undefined variable $route
+[Method: CLI, Route: migrate]
+in APPPATH\Config\Routes.php on line 14.
+ 1 APPPATH\Config\Routes.php(14): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $route', 'C:\\laragon\\www\\soumyadip_demoProject\\app\\Config\\Routes.php', 14)
+ 2 SYSTEMPATH\Router\RouteCollection.php(393): require('C:\\laragon\\www\\soumyadip_demoProject\\app\\Config\\Routes.php')
+ 3 SYSTEMPATH\CLI\Console.php(39): CodeIgniter\Router\RouteCollection->loadRoutes()
+ 4 SYSTEMPATH\Boot.php(461): CodeIgniter\CLI\Console->run()
+ 5 SYSTEMPATH\Boot.php(183): CodeIgniter\Boot::runCommand(Object(CodeIgniter\CLI\Console))
+ 6 ROOTPATH\spark(87): CodeIgniter\Boot::bootSpark(Object(Config\Paths))
