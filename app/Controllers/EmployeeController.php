@@ -9,8 +9,8 @@ class EmployeeController extends BaseController
     public function index()
     {
         $employee = new EmployeeModel();
-        $data[] = $employee->findAll();
-        return view('employee/index');
+        $data['employee'] = $employee->findAll();
+        return view('employee/index', $data);
     }
 
     public function create()
