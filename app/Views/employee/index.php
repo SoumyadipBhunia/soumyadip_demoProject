@@ -5,11 +5,61 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
+    <style>
+        table {
+            border-collapse: collapse;
+            border-spacing: 5px;
+        }
+
+        th,
+        td {
+            padding: 10px;
+        }
+
+        h1 {
+            display: flex;
+
+        }
+
+        #empd {
+            text-align: left;
+        }
+
+        #addemp {
+            text-align: right;
+        }
+
+        a {
+            text-decoration: none;
+            border: none;
+            border-radius: 5px;
+            color: black;
+            padding: 5px;
+            color: white;
+            background-color: blue;
+        }
+
+        #upbtn {
+            background-color: aqua;
+            color: white;
+        }
+
+        #debtn {
+            background-color: red;
+            color: white;
+        }
+    </style>
 </head>
 
 <body>
-    <h1>Employee Data
-        <a href="<?= base_url('employee-add') ?>">Add Employee</a>
+
+
+    <h1>
+        <div id="empd">Employee Data
+        </div>
+        <div id="addemp">
+            <a href="<?= base_url('employee-add') ?>">Add Employee</a>
+        </div>
     </h1>
     <table class="" border="2px">
         <thead>
@@ -39,8 +89,8 @@
                     <td><?= $row['status'] ?></td>
                     <td><?= $row['created_at'] ?></td>
                     <td>
-                        <a href="<?= base_url('employee/edit/' . $row['id']) ?>" class="upbtn">Update</a>
-                        <a href="<?= base_url('employee/delete/' . $row['id']) ?>" class="debtn">Delete</a>
+                        <a href="<?= base_url('employee/edit/' . $row['id']) ?>" id="upbtn">Update</a>
+                        <a href="<?= base_url('employee/delete/' . $row['id']) ?>" id="debtn">Delete</a>
                     </td>
                 </tr>
             <?php endforeach; ?>

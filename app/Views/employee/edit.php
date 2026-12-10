@@ -5,6 +5,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Update</title>
+
+    <style>
+        button {
+            color: white;
+            background-color: blue;
+            border-radius: 5px;
+
+
+        }
+    </style>
 </head>
 
 <body>
@@ -22,7 +32,7 @@
         <input type="email" class="form" name="email" value="<?= $employee['email'] ?>"
             placeholder="Enter the Email"><br><br>
 
-        <input type="tel" class="form" name="phone" value="<?= $employee['phone'] ?>"
+        <input type="text" class="form" name="phone" value="<?= $employee['phone'] ?>"
             placeholder="Enter the Phone number"><br><br>
 
         <input type="text" class="form" name="designation" value="<?= $employee['designation'] ?>"
@@ -37,8 +47,10 @@
         <input type="text" class="form" name="status" value="<?= $employee['status'] ?>"
             placeholder="Enter the Status"><br><br>
 
-        <input type="text" class="form" name="created_at" value="<?= $employee['created_at'] ?>"
-            placeholder="Give the Time"><br><br>
+
+
+        <!-- <input type="text" class="form" name="created_at" value="<?= $employee['created_at'] ?>" -->
+        <!-- placeholder="Give the Time"><br><br> -->
 
         <button>Update Data</button>
 

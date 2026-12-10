@@ -18,12 +18,12 @@
         <label>
             <input type="text" class="form" name="name" placeholder="Enter the Name"><br><br>
             <input type="email" class="form" name="email" placeholder="Enter the Email"><br><br>
-            <input type="tel" class="form" name="phone" placeholder="Enter the Phone number"><br><br>
+            <input type="text" class="form" name="phone" placeholder="Enter the Phone number"><br><br>
             <input type="text" class="form" name="designation" placeholder="Enter the designation"><br><br>
             <input type="number" class="form" name="salary" placeholder="Enter the Salary"><br><br>
             <input type="text" class="form" name="access_level" placeholder="Give the access"><br><br>
             <input type="text" class="form" name="status" placeholder="Enter the Status"><br><br>
-            <input type="text" class="form" name="created_at" placeholder="Give the Time"><br><br>
+            <!-- <input type="text" class="form" name="created_at" placeholder="Give the Time"><br><br> -->
 
             <button>Save Data</button>
 
