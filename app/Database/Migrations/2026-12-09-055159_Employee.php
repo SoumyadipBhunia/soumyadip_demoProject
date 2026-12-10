@@ -30,7 +30,7 @@ class Employee extends Migration
             ],
             'phone' => [
                 'type' => 'VARCHAR',
-                'constraint' => 10,
+                'constraint' => 5,
                 'null' => false
 
             ],

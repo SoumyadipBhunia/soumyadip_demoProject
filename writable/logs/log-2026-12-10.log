@@ -648,3 +648,18 @@ DEBUG - 2026-12-10 12:44:40 --> Session: Class initialized using 'CodeIgniter\Se
 DEBUG - 2026-12-10 12:46:07 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
 DEBUG - 2026-12-10 13:16:06 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
 DEBUG - 2026-12-10 13:20:11 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2026-12-10 13:30:22 --> ErrorException: Trying to access array offset on value of type null
+[Method: GET, Route: employee/edit/4]
+in APPPATH\Views\employee\edit.php on line 26.
+ 1 APPPATH\Views\employee\edit.php(26): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Trying to access array offset on value of type null', 'C:\\laragon\\www\\soumyadip_demoProject\\app\\Views\\employee\\edit.php', 26)
+ 2 SYSTEMPATH\View\View.php(238): include('C:\\laragon\\www\\soumyadip_demoProject\\app\\Views\\employee\\edit.php')
+ 3 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1268): CodeIgniter\View\View->render('employee/edit', [], true)
+ 5 APPPATH\Controllers\EmployeeController.php(45): view('employee/edit', [...])
+ 6 SYSTEMPATH\CodeIgniter.php(976): App\Controllers\EmployeeController->edit('4')
+ 7 SYSTEMPATH\CodeIgniter.php(522): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\EmployeeController))
+ 8 SYSTEMPATH\CodeIgniter.php(365): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(434): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(73): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\soumyadip_demoProject\\public\\index.php')
