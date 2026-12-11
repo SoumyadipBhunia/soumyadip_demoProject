@@ -10,6 +10,7 @@ class EmployeeModel extends Model
     protected $allowedFields = [
         'name',
         'email',
+        'phone',
         'designation',
         'salary',
         'access_level',

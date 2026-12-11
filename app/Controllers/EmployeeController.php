@@ -31,7 +31,6 @@ class EmployeeController extends BaseController
             'salary' => $this->request->getPost('salary'),
             'access_level' => $this->request->getPost('access_level'),
             'status' => $this->request->getPost('status'),
-            // 'created_at' => $this->request->getPost('created_at'),
         ];
 
         $employee->save($data);

@@ -6,6 +6,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
     <style>
+        body {
+            background-color: wheat;
+        }
+
         table {
             border-collapse: collapse;
             border-spacing: 5px;
@@ -39,6 +43,16 @@
             background-color: blue;
         }
 
+        button {
+            text-decoration: none;
+            border: none;
+            border-radius: 5px;
+            color: black;
+            padding: 5px;
+            color: white;
+            background-color: red;
+        }
+
         #upbtn {
             background-color: aqua;
             color: white;
@@ -52,6 +66,13 @@
 </head>
 
 <body>
+
+
+    <?php
+    if (session()->getFlashdata('status')) {
+        echo "<h4>" . session()->getFlashdata('status') . "<h4>";
+    }
+    ?>
 
 
     <h1>
@@ -90,7 +111,11 @@
                     <td><?= $row['created_at'] ?></td>
                     <td>
                         <a href="<?= base_url('employee/edit/' . $row['id']) ?>" id="upbtn">Update</a>
-                        <a href="<?= base_url('employee/delete/' . $row['id']) ?>" id="debtn">Delete</a>
+                        <form action="<?= base_url('employee/delete/' . $row['id']) ?>" style="display:inline"
+                            onsubmit="return confirm('Are sure you want to delete the employee?');">
+                            <?= csrf_field() ?>
+                            <button type="submit">Delete</button>
+                        </form>
                     </td>
                 </tr>
             <?php endforeach; ?>
