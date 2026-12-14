@@ -7,8 +7,11 @@
     <title>Document</title>
     <style>
         body {
-            background-color: wheat;
+            background-color: #d6bedf;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
+
+
 
         table {
             border-collapse: collapse;
@@ -27,10 +30,12 @@
 
         #empd {
             text-align: left;
+
         }
 
         #addemp {
             text-align: right;
+            padding: 5PX;
         }
 
         a {
@@ -51,6 +56,7 @@
             padding: 5px;
             color: white;
             background-color: red;
+            padding: 8px;
         }
 
         #upbtn {
@@ -61,6 +67,14 @@
         #debtn {
             background-color: red;
             color: white;
+
+
+        }
+
+        #ae {
+            padding: 4px;
+            font-size: 20px;
+
         }
     </style>
 </head>
@@ -79,22 +93,22 @@
         <div id="empd">Employee Data
         </div>
         <div id="addemp">
-            <a href="<?= base_url('employee-add') ?>">Add Employee</a>
+            <a href="<?= base_url('employee-add') ?>" id="ae">Add Employee</a>
         </div>
     </h1>
     <table class="" border="2px">
         <thead>
             <tr>
                 <th>Id</th>
-                <th>name</th>
-                <th>email</th>
-                <th>phone</th>
-                <th>designation</th>
-                <th>salary</th>
-                <th>access_level</th>
-                <th>status</th>
-                <th>created_at</th>
-                <th>Action</th>
+                <th>NAME</th>
+                <th>EMAIL</th>
+                <th>PHONE</th>
+                <th>DESIGNATION</th>
+                <th>SALARY</th>
+                <th>ACCESS LEVEL</th>
+                <th>STATUS</th>
+                <th>CREATED AT</th>
+                <th>ACTION</th>
             </tr>
         </thead>
         <tbody>
@@ -111,7 +125,7 @@
                     <td><?= $row['created_at'] ?></td>
                     <td>
                         <a href="<?= base_url('employee/edit/' . $row['id']) ?>" id="upbtn">Update</a>
-                        <form action="<?= base_url('employee/delete/' . $row['id']) ?>" style="display:inline"
+                        <form action="<?= base_url('employee/delete/' . $row['id']) ?>" method="post" style="display:inline"
                             onsubmit="return confirm('Are sure you want to delete the employee?');">
                             <?= csrf_field() ?>
                             <button type="submit">Delete</button>
