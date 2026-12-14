@@ -10,6 +10,7 @@ $routes->get('/', 'Home::index');
 $routes->get('login', 'LoginController::login');
 $routes->get('signup', 'Logincontroller::signup');
 $routes->post('signup-store', 'LoginController::signup_store');
+$routes->post('verify', 'LoginController::verify');
 
 // CRUD - Employee Data
 $routes->get('employee', 'EmployeeController::index');
