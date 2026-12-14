@@ -8,37 +8,42 @@
 </head>
 
 <body>
-    <h1>LOGIN</h1>
 
-    <form action="<?= base_url('employee') ?>">
+    <div class="">
+        <h1>LOGIN</h1>
 
+    </div>
 
-        <table>
+    <div class="">
 
-            <tr>
-                <td><label for="">Email</label></td>
-                <td><input type="email"></td>
-            </tr>
-            <tr>
-                <td><label for="">Password</label></td>
-                <td><input type="text"></td>
-            </tr>
-
-            <tr>
-                <td>
-                    <button>Sign In</button>
-                </td>
-                <td><a href="<?= base_url('signup') ?>">Sign Up</a></td>
-            </tr>
+        <form action="<?= base_url('verify') ?>" method="POST">
+            <?= csrf_field() ?>
 
 
-        </table>
+            <table>
+
+                <tr>
+                    <td><label for="">Email</label></td>
+                    <td><input type="email" name="email"></td>
+                </tr>
+                <tr>
+                    <td><label for="">Password</label></td>
+                    <td><input type="text" name="password"></td>
+                </tr>
+
+                <tr>
+                    <td>
+                        <button>Sign In</button>
+                    </td>
+                    <td><a href="<?= base_url('signup') ?>">Sign Up</a></td>
+                </tr>
 
 
+            </table>
 
+        </form>
 
-
-    </form>
+    </div>
 
 
 </body>
