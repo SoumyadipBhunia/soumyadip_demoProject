@@ -84,36 +84,6 @@
 
                 <?= csrf_field() ?>
 
-                <!-- <br><label for="name">NAME : </label>
-                <input type="text" class="form" name="name" id="name" placeholder="Enter the Name"><br><br>
-
-                <label for="email">EMAIL : </label>
-                <input type="email" class="form" name="email" id="email" placeholder="Enter the Email"><br><br>
-
-                <label for="phone">PHONE : </label>
-                <input type="text" class="form" name="phone" id="phone" placeholder="Enter the Phone number"><br><br>
-
-                <label for="designation">DESIGNATION : </label>
-                <input type="text" class="form" name="designation" id="designation" placeholder="Enter the designation"><br><br>
-
-                <label for="salary">SALARY : </label>
-                <input type="number" class="form" name="salary" id="salary" placeholder="Enter the Salary"><br><br>
-
-                <label for="access_level">ACCESS LEVEL : </label>
-                <input type="text" list="acl" class="form" id="access_level" name="access_level" placeholder="Give the access">
-                <datalist id="acl">
-                    <option value="admin">
-                    <option value="manager">
-                    <option value="employee">
-                </datalist><br><br>
-
-                <label for="status">STATUS : </label>
-                <input type="text" class="form" list="sta" name="status" id="status" placeholder="Enter the Status">
-                <datalist id="sta">
-                    <option value="active">
-                    <option value="inactive">
-                </datalist><br><br> -->
-
                 <table>
                     <tr>
                         <td> <label for="name">NAME </label></td>

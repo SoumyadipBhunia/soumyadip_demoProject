@@ -6,8 +6,12 @@ use CodeIgniter\Router\RouteCollection;
 $routes->get('/', 'Home::index');
 
 
-// CRUD - Employee Data
+//login
+$routes->get('login', 'LoginController::login');
+$routes->get('signup', 'Logincontroller::signup');
+$routes->post('signup-store', 'LoginController::signup_store');
 
+// CRUD - Employee Data
 $routes->get('employee', 'EmployeeController::index');
 $routes->get('employee-add', 'EmployeeController::create');
 $routes->post('employee-store', 'EmployeeController::store');
