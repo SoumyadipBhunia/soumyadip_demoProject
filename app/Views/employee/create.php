@@ -8,7 +8,7 @@
 
     <style>
         body {
-            background-color: lightgrey;
+            background-color: lightcyan;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
 
@@ -47,17 +47,19 @@
         .head {
             display: flex;
             justify-content: center;
-            border: 2px solid black;
+            border: none;
+            background-color: lightgray;
             width: 400px;
             border-radius: 5px;
         }
 
         .bod {
-            flex-direction: column;
+            /* flex-direction: column; */
             justify-content: center;
             align-items: center;
             display: flex;
-            border: 2px solid black;
+            border: none;
+            background-color: lightgray;
             width: 400px;
             border-radius: 8px;
         }
@@ -67,6 +69,12 @@
             justify-content: center;
             flex-direction: column;
             align-items: center;
+        }
+
+        input {
+            height: 30px;
+            border-radius: 3px;
+            border: none;
         }
     </style>
 </head>
@@ -87,32 +95,35 @@
                 <table>
                     <tr>
                         <td> <label for="name">NAME </label></td>
-                        <td><input type="text" class="form" name="name" id="name" placeholder="Enter the Name">
+                        <td><input type="text" class="form" name="name" id="name" placeholder="Enter the Name" required>
                         </td>
                     </tr>
                     <tr>
                         <td><label for="email">EMAIL </label></td>
-                        <td><input type="email" class="form" name="email" id="email" placeholder="Enter the Email"></td>
+                        <td><input type="email" class="form" name="email" id="email" placeholder="Enter the Email"
+                                required></td>
                     </tr>
                     <tr>
                         <td><label for="phone">PHONE </label></td>
-                        <td><input type="text" class="form" name="phone" id="phone"
-                                placeholder="Enter the Phone number"></td>
+                        <td><input type="text" class="form" name="phone" id="phone" placeholder="Enter the Phone number"
+                                required>
+                        </td>
                     </tr>
                     <tr>
                         <td><label for="designation">DESIGNATION </label></td>
                         <td><input type="text" class="form" name="designation" id="designation"
-                                placeholder="Enter the designation"></td>
+                                placeholder="Enter the designation" required></td>
                     </tr>
                     <tr>
                         <td><label for="salary">SALARY </label></td>
-                        <td><input type="number" class="form" name="salary" id="salary" placeholder="Enter the Salary">
+                        <td><input type="number" class="form" name="salary" id="salary" placeholder="Enter the Salary"
+                                required>
                         </td>
                     </tr>
                     <tr>
                         <td><label for="access_level">ACCESS LEVEL </label></td>
                         <td><input type="text" list="acl" class="form" id="access_level" name="access_level"
-                                placeholder="Give the access">
+                                placeholder="Give the access" required>
                             <datalist id="acl">
                                 <option value="admin">
                                 <option value="manager">
@@ -123,7 +134,7 @@
                     <tr>
                         <td><label for="status">STATUS </label></td>
                         <td><input type="text" class="form" list="sta" name="status" id="status"
-                                placeholder="Enter the Status">
+                                placeholder="Enter the Status" required>
                             <datalist id="sta">
                                 <option value="active">
                                 <option value="inactive">
