@@ -142,8 +142,10 @@
                         </td>
                     </tr>
                     <tr>
-                        <td><button>Save Data</button></td>
-                        <td><a href="<?= base_url('employee') ?>">Back</a></td>
+                        <td></td>
+                        <td><button>Save Data</button>
+                            <a href="<?= base_url('employee') ?>">Back</a>
+                        </td>
                     </tr>
                 </table>
 

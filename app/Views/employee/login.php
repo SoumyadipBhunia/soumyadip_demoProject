@@ -11,7 +11,7 @@
         body {
 
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: whitesmoke;
+            background-color: lightcyan;
         }
 
         a {
@@ -45,11 +45,7 @@
         }
 
         .body {
-            /* display: flex;
-            justify-content: center;
-            align-content: space-evenly;
-            height: 200px; */
-            /* flex-direction: column; */
+
             justify-content: center;
             align-items: center;
             display: flex;
@@ -76,6 +72,7 @@
             /* justify-content: center; */
             flex-direction: column;
             align-items: center;
+            /* align-content: center; */
         }
     </style>
 
@@ -126,9 +123,12 @@
 
                     <tr>
                         <td>
-                            <button>Sign In</button>
+
                         </td>
-                        <td><a href="<?= base_url('signup') ?>">Sign Up</a></td>
+                        <td>
+                            <button>Sign In</button>
+                            <a href="<?= base_url('signup') ?>">Sign Up</a>
+                        </td>
                     </tr>
 
 

@@ -7,7 +7,7 @@
     <title>Document</title>
     <style>
         body {
-            background-color: whitesmoke;
+            background-color: lightcyan;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
 
