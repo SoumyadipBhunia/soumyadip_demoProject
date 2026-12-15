@@ -13,6 +13,17 @@ class LoginController extends BaseController
 
     public function verify()
     {
+
+        $rules = [
+            'email' => 'required|valid_email',
+            'password' => 'required|min_length[6]',
+        ];
+
+
+        if (!$this->validate($rules)) {
+            return redirect()->back()->withInput()->with('errors', $this->validator->getErrors());
+        }
+
         $email = trim((string) $this->request->getPost('email'));
         $password = (string) $this->request->getPost('password');
 
@@ -58,6 +69,20 @@ class LoginController extends BaseController
 
     public function signup_store()
     {
+
+
+        $rules = [
+            'firstname' => 'required|min_length[3]|max_length[100]',
+            'lastname' => 'required|min_length[3]|max_length[100]',
+            'email' => 'required|valid_email',
+            'phone' => 'required|numeric|min_length[10]|max_length[15]',
+            'password' => 'required|min_length[6]',
+        ];
+
+        if (!$this->validate($rules)) {
+            return redirect()->back()->withInput()->with('errors', $this->validator->getErrors());
+        }
+
         $login = new LoginModel();
         $password = (string) $this->request->getPost('password');
 

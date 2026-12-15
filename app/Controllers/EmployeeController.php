@@ -20,6 +20,24 @@ class EmployeeController extends BaseController
 
     public function store()
     {
+
+
+        $rules = [
+            'name' => 'required|min_length[3]|max_length[100]',
+            'email' => 'required|valid_email|is_unique[employeedata.email]',
+            'phone' => 'required|numeric|min_length[10]|max_length[15]',
+            'designation' => 'required|max_length[100]',
+            'salary' => 'required|numeric',
+            'access_level' => 'required',
+            'status' => 'required',
+        ];
+
+        if (!$this->validate($rules)) {
+            return redirect()->back()->withInput()->with('errors', $this->validator->getErrors());
+        }
+
+
+
         $employee = new EmployeeModel();
 
 
@@ -47,6 +65,23 @@ class EmployeeController extends BaseController
 
     public function update($id)
     {
+
+
+        $rules = [
+            'name' => 'required|min_length[3]|max_length[100]',
+            'email' => 'required|valid_email|is_unique[employeedata.email]',
+            'phone' => 'required|numeric|min_length[10]|max_length[15]',
+            'designation' => 'required|max_length[100]',
+            'salary' => 'required|numeric',
+            'access_level' => 'required',
+            'status' => 'required',
+        ];
+
+        if (!$this->validate($rules)) {
+            return redirect()->back()->withInput()->with('errors', $this->validator->getErrors());
+        }
+
+
         $employee = new EmployeeModel();
 
         $data = [

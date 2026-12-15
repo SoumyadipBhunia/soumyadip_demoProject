@@ -35,6 +35,16 @@
             border: none;
         }
 
+        a {
+            text-decoration: none;
+            border: none;
+            border-radius: 5px;
+            color: black;
+            padding: 3px;
+            color: white;
+            background-color: red;
+        }
+
         .whol {
             display: flex;
             justify-content: center;
@@ -76,31 +86,35 @@
                 <table>
                     <tr>
                         <td><label for="">First Name</label></td>
-                        <td><input type="text" name="firstname" required></td>
+                        <td><input type="text" name="firstname" required placeholder="Enter The First Name"></td>
                     </tr>
                     <tr>
                         <td><label for="">Last Name</label></td>
-                        <td><input type="text" name="lastname" required></td>
+                        <td><input type="text" name="lastname" required placeholder="Enter The Last Name"></td>
                     </tr>
                     <tr>
                         <td><label for="">Email</label></td>
-                        <td><input type="email" name="email" required></td>
+                        <td><input type="email" name="email" required placeholder="Enter The Email Adress"></td>
                     </tr>
                     <tr>
                         <td><label for="">Phone</label></td>
-                        <td><input type="number" name="phone" required></td>
+                        <td><input type="number" name="phone" required placeholder="Enter The Phone Number"></td>
                     </tr>
                     <tr>
-                        <td><label for="pass">Password</label></td>
-                        <td><input type="password" name="password" id="pass" required></td>
+                        <td><label for="">Password</label></td>
+                        <td><input type="password" name="password" id="pass" required placeholder="Enter The Password">
+                        </td>
                     </tr>
                     <tr>
-                        <td><label for="cpass">Confirm Password</label></td>
-                        <td><input type="password" name="confirmpassword" id="cpass"></td>
+                        <td><label for="">Confirm Password</label></td>
+                        <td><input type="password" name="confirmpassword" id="cpass" required
+                                placeholder="Confirm Password"></td>
                     </tr>
                     <tr>
-                        <td> <button>Submit Data</button></td>
                         <td></td>
+                        <td><button>Submit Data</button>
+                            <a href="<?= base_url('login') ?>">Back</a>
+                        </td>
                     </tr>
 
                 </table>
@@ -113,7 +127,7 @@
         <script>
 
             const pw = document.getElementById("pass");
-            const Confirm = document.getElementById("cpass");
+            const confirm = document.getElementById("cpass");
 
             function checkMatch() {
                 cpass.setCustomValidity(
