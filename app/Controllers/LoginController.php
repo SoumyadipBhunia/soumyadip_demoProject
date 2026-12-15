@@ -1,82 +1,75 @@
 <?php
 
 namespace App\Controllers;
+
 use App\Models\LoginModel;
-use CodeIgniter\Debug\Toolbar\Collectors\Views;
 
-
-class LoginController extends baseController
+class LoginController extends BaseController
 {
-
-
     public function login()
     {
-
         return view('employee/login');
     }
 
     public function verify()
     {
+        $email = trim((string) $this->request->getPost('email'));
+        $password = (string) $this->request->getPost('password');
 
-        $email = $this->request->getPost('email');
-        $password = $this->request->getPost('password');
+        if ($email === '' || $password === '') {
+            return redirect()->to(base_url('login'))->with('msg', 'Email and password are required.');
+        }
 
         $userModel = new LoginModel();
         $data = $userModel->where('email', $email)->first();
 
-        if ($data) {
-            if (password_verify($password, $data['password'])) {
-
-                return redirect()->to('employee');
-            } else {
-
-                // return redirect()->back()->with('msg', 'Password is incorrect.');
-
-                return redirect()->to('login');
-
-            }
-
-
-        } else {
-
-            // return redirect()->back()->with('msg', 'Email does not match.');
-            return redirect()->to('login');
-
-
+        if (! $data) {
+            return redirect()->to(base_url('login'))->with('msg', 'Email does not match.');
         }
-        // return redirect()->back();
-        return redirect()->to('employee');
 
+        $storedPassword = (string) ($data['password'] ?? '');
+        $isValid = password_verify($password, $storedPassword);
+
+        // Support existing plaintext passwords in logindata and upgrade them to a hash on login.
+        if (! $isValid && password_get_info($storedPassword)['algo'] === null && hash_equals($storedPassword, $password)) {
+            $isValid = true;
+            $userModel->update($data['email'], [
+                'password' => password_hash($password, PASSWORD_DEFAULT),
+            ]);
+        }
+
+        if (! $isValid) {
+            return redirect()->to(base_url('login'))->with('msg', 'Password is incorrect.');
+        }
+
+        session()->set([
+            'isLoggedIn' => true,
+            'user_email' => $data['email'],
+            'user_name'  => trim(($data['firstname'] ?? '') . ' ' . ($data['lastname'] ?? '')),
+        ]);
+
+        return redirect()->to(base_url('employee'));
     }
 
     public function signup()
     {
-
         return view('employee/signup');
     }
 
     public function signup_store()
     {
         $login = new LoginModel();
+        $password = (string) $this->request->getPost('password');
+
         $data = [
-
             'firstname' => $this->request->getPost('firstname'),
-            'lastname' => $this->request->getPost('lastname'),
-            'email' => $this->request->getPost('email'),
-            'phone' => $this->request->getPost('phone'),
-            'password' => $this->request->getPost('password'),
-
-
+            'lastname'  => $this->request->getPost('lastname'),
+            'email'     => trim((string) $this->request->getPost('email')),
+            'phone'     => $this->request->getPost('phone'),
+            'password'  => password_hash($password, PASSWORD_DEFAULT),
         ];
 
         $login->insert($data);
-        return redirect()->to(base_url('login'))->with('status', 'Signup successfull');
-
-
+        return redirect()->to(base_url('login'))->with('msg', 'Signup successful. Please sign in.');
     }
-
-
-
 }
-
-?>

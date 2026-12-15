@@ -8,7 +8,7 @@ $routes->get('/', 'Home::index');
 
 //login
 $routes->get('login', 'LoginController::login');
-$routes->get('signup', 'Logincontroller::signup');
+$routes->get('signup', 'LoginController::signup');
 $routes->post('signup-store', 'LoginController::signup_store');
 $routes->post('verify', 'LoginController::verify');
 
