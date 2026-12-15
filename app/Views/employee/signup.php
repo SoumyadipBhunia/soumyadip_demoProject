@@ -36,11 +36,11 @@
             </tr>
             <tr>
                 <td><label for="">Password</label></td>
-                <td><input type="text" name="password"></td>
+                <td><input type="text" name="password" id="pass"></td>
             </tr>
             <tr>
                 <td><label for="">Confirm Password</label></td>
-                <td><input type="text" name="confirmpassword"></td>
+                <td><input type="text" name="confirmpassword" id="cpass"></td>
             </tr>
             <tr>
                 <td> <button>Submit Data</button></td>
@@ -53,7 +53,24 @@
 
     </form>
 
+    <script>
+
+        const pw = document.getElementById("pass");
+        const Confirm = document.getElementById("cpass");
+
+        function checkMatch() {
+            cpass.setCustomValidity(
+                pw.value === cpass.value ? "" : "Password do not Match."
+            );
+        }
+
+        pw.addEventListener("input", checkMatch);
+        confirm.addEventListener("input", checkMatch);
+    </script>
+
 
 </body>
+
+
 
 </html>
