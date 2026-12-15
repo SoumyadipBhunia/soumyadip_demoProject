@@ -7,7 +7,7 @@
     <title>Document</title>
     <style>
         body {
-            background-color: #d6bedf;
+            background-color: whitesmoke;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
 
@@ -16,6 +16,9 @@
         table {
             border-collapse: collapse;
             border-spacing: 5px;
+            border: 2px solid white;
+            background-color: lightgoldenrodyellow;
+            border-radius: 5px;
         }
 
         th,
@@ -61,7 +64,7 @@
 
         #upbtn {
             background-color: aqua;
-            color: white;
+            color: black;
         }
 
         #debtn {
@@ -92,11 +95,9 @@
     <h1>
         <div id="empd">Employee Data
         </div>
-        <div id="addemp">
-            <a href="<?= base_url('employee-add') ?>" id="ae">Add Employee</a>
-        </div>
+
     </h1>
-    <table class="" border="2px">
+    <table class="">
         <thead>
             <tr>
                 <th>Id</th>
@@ -135,8 +136,28 @@
             <?php endforeach; ?>
         </tbody>
 
+        <tfoot>
+            <tr>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td>
+                    <div id="addemp">
+                        <a href="<?= base_url('employee-add') ?>" id="ae">Add Employee</a>
+                    </div>
+                </td>
+            </tr>
+        </tfoot>
+
 
     </table>
+
 
 </body>
 
