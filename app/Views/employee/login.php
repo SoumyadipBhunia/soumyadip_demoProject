@@ -9,12 +9,20 @@
 
 <body>
 
+    <?php
+    if (session()->getFlashdata('msg')) {
+        echo "<h4>" . session()->getFlashdata('msg') . "<h4>";
+    }
+    ?>
+
     <div class="">
         <h1>LOGIN</h1>
 
     </div>
 
     <div class="">
+
+
 
         <form action="<?= base_url('verify') ?>" method="POST">
             <?= csrf_field() ?>

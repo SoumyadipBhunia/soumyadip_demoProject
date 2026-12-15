@@ -22,20 +22,30 @@ class LoginController extends baseController
         $password = $this->request->getPost('password');
 
         $userModel = new LoginModel();
-        $user = $userModel->where('email', $email)->first();
+        $data = $userModel->where('email', $email)->first();
 
-        if (!$user) {
+        if ($data) {
+            if (password_verify($password, $data['password'])) {
 
-            return redirect()->to(base_url('login'))->with('error', 'Email does not exist.');
-        }
+                return redirect()->to('employee');
+            } else {
 
-        if (!password_verify($password, $user['password'])) {
+                // return redirect()->back()->with('msg', 'Password is incorrect.');
 
-            return redirect()->to(base_url('login'))->with('error', 'Incorrect password.');
+                return redirect()->to('login');
+
+            }
+
+
         } else {
-            return redirect()->to(base_url('employee'));
-        }
 
+            // return redirect()->back()->with('msg', 'Email does not match.');
+            return redirect()->to('login');
+
+
+        }
+        // return redirect()->back();
+        return redirect()->to('employee');
 
     }
 
