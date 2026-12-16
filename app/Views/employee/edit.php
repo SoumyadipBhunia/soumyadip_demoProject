@@ -10,6 +10,10 @@
         body {
             background-color: lightcyan;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
         }
 
         button {
@@ -62,16 +66,17 @@
         }
 
         .whol {
-            display: flex;
+            /* display: flex;
             justify-content: center;
             flex-direction: column;
-            align-items: center;
+            align-items: center; */
         }
 
         input {
             height: 30px;
             border-radius: 3px;
             border: none;
+            outline: none;
         }
     </style>
 </head>

@@ -69,7 +69,7 @@ class EmployeeController extends BaseController
 
         $rules = [
             'name' => 'required|min_length[3]|max_length[100]',
-            'email' => 'required|valid_email|is_unique[employeedata.email]',
+            'email' => 'required|valid_email',
             'phone' => 'required|numeric|min_length[10]|max_length[15]',
             'designation' => 'required|max_length[100]',
             'salary' => 'required|numeric',

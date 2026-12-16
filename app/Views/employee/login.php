@@ -12,14 +12,19 @@
 
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             background-color: lightcyan;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+
         }
 
         a {
             text-decoration: none;
             border: none;
-            border-radius: 5px;
+            border-radius: 4px;
             color: black;
-            padding: 3px;
+            padding: 2px;
             color: white;
             background-color: blue;
         }
@@ -46,9 +51,10 @@
 
         .body {
 
+            display: flex;
             justify-content: center;
             align-items: center;
-            display: flex;
+
 
             width: 400px;
             border-radius: 8px;
@@ -60,6 +66,7 @@
             height: 30px;
             border-radius: 3px;
             border: none;
+            outline: none;
         }
 
         table {
@@ -68,11 +75,10 @@
         }
 
         .whol {
-            display: flex;
-            /* justify-content: center; */
+            /* display: flex;
+
             flex-direction: column;
-            align-items: center;
-            /* align-content: center; */
+            align-items: center; */
         }
     </style>
 
