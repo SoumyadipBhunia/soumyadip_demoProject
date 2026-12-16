@@ -10,6 +10,10 @@
         body {
             background-color: lightcyan;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
         }
 
         input {
@@ -17,6 +21,7 @@
             border-radius: 4px;
             width: 200px;
             height: 30px;
+            outline: none;
         }
 
         table {
@@ -65,10 +70,10 @@
         }
 
         .whol {
-            display: flex;
+            /* display: flex;
             justify-content: center;
             flex-direction: column;
-            align-items: center;
+            align-items: center; */
         }
 
         input {
