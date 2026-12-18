@@ -6,14 +6,15 @@ use CodeIgniter\Model;
 class LoginModel extends Model
 {
 
-    protected $table = 'logindata';
-    protected $primaryKey = 'email';
+    protected $table = 'admins';
+    protected $primaryKey = 'id';
     protected $allowedFields = [
         'firstname',
         'lastname',
         'email',
         'phone',
         'password',
+        'created_at',
     ];
 
 }

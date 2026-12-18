@@ -8,6 +8,10 @@ class LoginController extends BaseController
 {
     public function login()
     {
+        if (session()->get('isLoggedIn')) {
+            return redirect()->to(base_url('employee'));
+        }
+
         return view('employee/login');
     }
 
@@ -44,7 +48,7 @@ class LoginController extends BaseController
 
         if (!$isValid && password_get_info($storedPassword)['algo'] === null && hash_equals($storedPassword, $password)) {
             $isValid = true;
-            $userModel->update($data['email'], [
+            $userModel->update($data['id'], [
                 'password' => password_hash($password, PASSWORD_DEFAULT),
             ]);
         }
@@ -55,11 +59,18 @@ class LoginController extends BaseController
 
         session()->set([
             'isLoggedIn' => true,
+            'user_id' => $data['id'],
             'user_email' => $data['email'],
             'user_name' => trim(($data['firstname'] ?? '') . ' ' . ($data['lastname'] ?? '')),
         ]);
 
         return redirect()->to(base_url('employee'));
+    }
+
+    public function logout()
+    {
+        session()->destroy();
+        return redirect()->to(base_url('login'))->with('msg', 'Logged out successfully.');
     }
 
     public function signup()
@@ -74,8 +85,8 @@ class LoginController extends BaseController
         $rules = [
             'firstname' => 'required|min_length[3]|max_length[100]',
             'lastname' => 'required|min_length[3]|max_length[100]',
-            'email' => 'required|valid_email',
-            'phone' => 'required|numeric|min_length[10]|max_length[15]',
+            'email' => 'required|valid_email|is_unique[admins.email]',
+            'phone' => 'required|numeric|min_length[10]|max_length[15]|is_unique[admins.phone]',
             'password' => 'required|min_length[6]',
         ];
 

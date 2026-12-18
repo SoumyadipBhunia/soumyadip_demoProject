@@ -2,6 +2,7 @@
 namespace App\Controllers;
 
 use App\Models\EmployeeModel;
+use CodeIgniter\Exceptions\PageNotFoundException;
 
 class EmployeeController extends BaseController
 {
@@ -42,6 +43,7 @@ class EmployeeController extends BaseController
 
 
         $data = [
+            'employee_internal_code' => $this->generateInternalCode($employee),
             'employee_name' => $this->request->getPost('employee_name'),
             'employee_email' => $this->request->getPost('employee_email'),
             'employee_phone' => $this->request->getPost('employee_phone'),
@@ -51,21 +53,29 @@ class EmployeeController extends BaseController
             'employee_status' => $this->request->getPost('employee_status'),
         ];
 
-        $employee->save($data);
+        $employee->insert($data);
         return redirect()->to(base_url('employee'))->with('status', 'Employee Added successfully');
     }
 
-    public function edit($id)
+    public function edit($code)
     {
         $employee = new EmployeeModel();
-        $data['employee'] = $employee->find($id);
-        return view('employee/edit', $data);
+        $record = $employee->find($code);
 
+        if (!$record) {
+            throw PageNotFoundException::forPageNotFound('Employee not found.');
+        }
+
+        $data['employee'] = $record;
+        return view('employee/edit', $data);
     }
 
-    public function update($id)
+    public function update($code)
     {
-
+        $employee = new EmployeeModel();
+        if (!$employee->find($code)) {
+            throw PageNotFoundException::forPageNotFound('Employee not found.');
+        }
 
         $rules = [
             'employee_name' => 'required|min_length[3]|max_length[100]',
@@ -82,8 +92,6 @@ class EmployeeController extends BaseController
         }
 
 
-        $employee = new EmployeeModel();
-
         $data = [
             'employee_name' => $this->request->getPost('employee_name'),
             'employee_email' => $this->request->getPost('employee_email'),
@@ -95,16 +103,28 @@ class EmployeeController extends BaseController
 
 
         ];
-        $employee->update($id, $data);
+        $employee->update($code, $data);
         return redirect()->to(base_url('employee'))->with('status', 'Employee Updated Successfully');
     }
 
-    public function delete($id)
+    public function delete($code)
     {
         $employee = new EmployeeModel();
-        $employee->delete($id);
-        return redirect()->to(base_url('employee'))->with('status', 'Employee Deleted successfully');
+        if (!$employee->find($code)) {
+            throw PageNotFoundException::forPageNotFound('Employee not found.');
+        }
 
+        $employee->delete($code);
+        return redirect()->to(base_url('employee'))->with('status', 'Employee Deleted successfully');
+    }
+
+    private function generateInternalCode(EmployeeModel $employee): string
+    {
+        do {
+            $code = 'emp-' . bin2hex(random_bytes(4));
+        } while ($employee->find($code) !== null);
+
+        return $code;
     }
 
 }

@@ -4,161 +4,204 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Employee Data</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
     <style>
         body {
-            background-color: lightcyan;
+            background-color: #f4f7fb;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
 
-
-
-        table {
-            border-collapse: collapse;
-            border-spacing: 5px;
-            border: 2px solid white;
-            background-color: lightgoldenrodyellow;
-            border-radius: 5px;
+        .page-wrapper {
+            max-width: 1320px;
+            margin: 0 auto;
+            padding: 24px 16px;
         }
 
-        th,
-        td {
-            padding: 10px;
-        }
-
-        h1 {
+        .page-header {
             display: flex;
-
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 16px;
         }
 
-        #empd {
-            text-align: left;
-
+        .page-header h1 {
+            margin: 0;
+            font-size: clamp(1.35rem, 2.5vw, 2rem);
+            font-weight: 700;
+            color: #1f2937;
         }
 
-        #addemp {
-            text-align: right;
-            padding: 5PX;
+        .table-card {
+            background: #ffffff;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+            overflow: hidden;
         }
 
-        a {
-            text-decoration: none;
-            border: none;
-            border-radius: 5px;
-            color: black;
-            padding: 5px;
-            color: white;
-            background-color: blue;
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
         }
 
-        button {
-            text-decoration: none;
-            border: none;
-            border-radius: 5px;
-            color: black;
-            padding: 5px;
-            color: white;
-            background-color: red;
-            padding: 8px;
+        .table th {
+            white-space: nowrap;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            background-color: #1e293b;
+            color: #ffffff;
+            vertical-align: middle;
         }
 
-        #upbtn {
-            background-color: aqua;
-            color: black;
+        .table td {
+            vertical-align: middle;
+            white-space: nowrap;
+            font-size: 0.92rem;
         }
 
-        #debtn {
-            background-color: red;
-            color: white;
-
-
+        .action-group {
+            display: flex;
+            gap: 6px;
+            align-items: center;
+            flex-wrap: nowrap;
         }
 
-        #ae {
-            padding: 4px;
-            font-size: 20px;
+        @media (max-width: 992px) {
+            .page-wrapper {
+                padding: 18px 12px;
+            }
 
+            .table th,
+            .table td {
+                padding: 10px 8px;
+                font-size: 0.85rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .page-wrapper {
+                padding: 12px 8px;
+            }
+
+            .page-header {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .page-header .btn {
+                width: 100%;
+                text-align: center;
+            }
+
+            .table th,
+            .table td {
+                padding: 8px 6px;
+                font-size: 0.8rem;
+            }
+
+            .action-group {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .action-group .btn,
+            .action-group form {
+                width: 100%;
+            }
+
+            .action-group form button {
+                width: 100%;
+            }
         }
     </style>
 </head>
 
 <body>
 
+    <div class="page-wrapper">
+        <?php if (session()->getFlashdata('status')): ?>
+            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                <?= esc(session()->getFlashdata('status')) ?>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        <?php endif; ?>
 
-    <?php
-    if (session()->getFlashdata('status')) {
-        echo "<h4>" . session()->getFlashdata('status') . "<h4>";
-    }
-    ?>
-
-
-    <h1>
-        <div id="empd">Employee Data
+        <div class="page-header">
+            <h1>Employee Data</h1>
+            <div class="d-flex gap-2 flex-wrap">
+                <a href="<?= base_url('employee-add') ?>" class="btn btn-primary" id="ae">+ Add Employee</a>
+                <a href="<?= base_url('logout') ?>" class="btn btn-outline-danger">Logout</a>
+            </div>
         </div>
 
-    </h1>
-    <table class="">
-        <thead>
-            <tr>
-                <th>EMPLOYEE ID</th>
-                <th>NAME</th>
-                <th>EMAIL</th>
-                <th>PHONE</th>
-                <th>DESIGNATION</th>
-                <th>SALARY</th>
-                <th>ACCESS LEVEL</th>
-                <th>STATUS</th>
-                <th>CREATED AT</th>
-                <th>ACTION</th>
-            </tr>
-        </thead>
-        <tbody>
-            <?php foreach ($employee as $row): ?>
-                <tr>
-                    <td><?= $row['employee_id'] ?></td>
-                    <td><?= $row['employee_name'] ?></td>
-                    <td><?= $row['employee_email'] ?></td>
-                    <td><?= $row['employee_phone'] ?></td>
-                    <td><?= $row['employee_designation'] ?></td>
-                    <td><?= $row['employee_salary'] ?></td>
-                    <td><?= $row['employee_access_level'] ?></td>
-                    <td><?= $row['employee_status'] ?></td>
-                    <td><?= $row['created_at'] ?></td>
-                    <td>
-                        <a href="<?= base_url('employee/edit/' . $row['employee_id']) ?>" id="upbtn">Update</a>
-                        <form action="<?= base_url('employee/delete/' . $row['employee_id']) ?>" method="post" style="display:inline"
-                            onsubmit="return confirm('Are sure you want to delete the employee?');">
-                            <?= csrf_field() ?>
-                            <button type="submit">Delete</button>
-                        </form>
-                    </td>
-                </tr>
-            <?php endforeach; ?>
-        </tbody>
+        <div class="table-card">
+            <div class="table-responsive">
+                <table class="table table-hover table-striped mb-0">
+                    <thead>
+                        <tr>
+                            <th>EMPLOYEE ID</th>
+                            <th>EMPLOYEE CODE</th>
+                            <th>NAME</th>
+                            <th>EMAIL</th>
+                            <th>PHONE</th>
+                            <th>DESIGNATION</th>
+                            <th>SALARY</th>
+                            <th>ACCESS LEVEL</th>
+                            <th>STATUS</th>
+                            <th>CREATED AT</th>
+                            <th>ACTION</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <?php if (!empty($employee)): ?>
+                            <?php foreach ($employee as $row): ?>
+                                <tr>
+                                    <td><?= esc($row['employee_id']) ?></td>
+                                    <td><?= esc($row['employee_internal_code']) ?></td>
+                                    <td><?= esc($row['employee_name']) ?></td>
+                                    <td><?= esc($row['employee_email']) ?></td>
+                                    <td><?= esc($row['employee_phone']) ?></td>
+                                    <td><?= esc($row['employee_designation']) ?></td>
+                                    <td><?= esc($row['employee_salary']) ?></td>
+                                    <td><?= esc($row['employee_access_level']) ?></td>
+                                    <td>
+                                        <span class="badge <?= ($row['employee_status'] ?? '') === 'active' ? 'bg-success' : 'bg-secondary' ?>">
+                                            <?= esc($row['employee_status']) ?>
+                                        </span>
+                                    </td>
+                                    <td><?= esc($row['created_at']) ?></td>
+                                    <td>
+                                        <div class="action-group">
+                                            <a href="<?= base_url('employee/edit/' . $row['employee_internal_code']) ?>"
+                                                class="btn btn-info btn-sm text-dark" id="upbtn">Update</a>
+                                            <form action="<?= base_url('employee/delete/' . $row['employee_internal_code']) ?>" method="post"
+                                                onsubmit="return confirm('Are sure you want to delete the employee?');">
+                                                <?= csrf_field() ?>
+                                                <button type="submit" class="btn btn-danger btn-sm" id="debtn">Delete</button>
+                                            </form>
+                                        </div>
+                                    </td>
+                                </tr>
+                            <?php endforeach; ?>
+                        <?php else: ?>
+                            <tr>
+                                <td colspan="11" class="text-center text-muted py-4">No employees found.</td>
+                            </tr>
+                        <?php endif; ?>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
 
-        <tfoot>
-            <tr>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td>
-                    <div id="addemp">
-                        <a href="<?= base_url('employee-add') ?>" id="ae">Add Employee</a>
-                    </div>
-                </td>
-            </tr>
-        </tfoot>
-
-
-    </table>
-
-
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+        crossorigin="anonymous"></script>
 </body>
 
 </html>

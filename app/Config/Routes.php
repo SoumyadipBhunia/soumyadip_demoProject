@@ -3,7 +3,7 @@
 use CodeIgniter\Router\RouteCollection;
 
 /** @var RouteCollection $routes */
-$routes->get('/', 'Home::index');
+$routes->get('/', 'LoginController::login');
 
 
 //login
@@ -11,12 +11,15 @@ $routes->get('login', 'LoginController::login');
 $routes->get('signup', 'LoginController::signup');
 $routes->post('signup-store', 'LoginController::signup_store');
 $routes->post('verify', 'LoginController::verify');
+$routes->get('logout', 'LoginController::logout');
 
-// CRUD - Employee Data
-$routes->get('employee', 'EmployeeController::index');
-$routes->get('employee-add', 'EmployeeController::create');
-$routes->post('employee-store', 'EmployeeController::store');
-$routes->get('employee/edit/(:num)', 'EmployeeController::edit/$1');
-$routes->post('employee/update/(:num)', 'EmployeeController::update/$1');
-$routes->post('employee/delete/(:num)', 'EmployeeController::delete/$1');
+// CRUD - Employee Data (protected by auth filter)
+$routes->group('', ['filter' => 'auth'], static function ($routes) {
+    $routes->get('employee', 'EmployeeController::index');
+    $routes->get('employee-add', 'EmployeeController::create');
+    $routes->post('employee-store', 'EmployeeController::store');
+    $routes->get('employee/edit/(:segment)', 'EmployeeController::edit/$1');
+    $routes->post('employee/update/(:segment)', 'EmployeeController::update/$1');
+    $routes->post('employee/delete/(:segment)', 'EmployeeController::delete/$1');
+});
 

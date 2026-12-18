@@ -4,161 +4,101 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Update</title>
-
-    <style>
-        body {
-            background-color: lightcyan;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-        }
-
-        button {
-            color: white;
-            background-color: blue;
-            border-radius: 5px;
-            text-decoration: none;
-            border: none;
-            padding: 8px;
-        }
-
-        a {
-            text-decoration: none;
-            border: none;
-            border-radius: 5px;
-            color: black;
-            padding: 5px;
-            color: white;
-            background-color: red;
-
-        }
-
-
-
-        table {
-            border-collapse: separate;
-            border-spacing: 12px;
-        }
-
-        .head {
-            display: flex;
-            justify-content: center;
-            align-content: space-evenly;
-            border: none;
-            background-color: lightgray;
-            width: 400px;
-            border-radius: 8px;
-        }
-
-        .bod {
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            border: none;
-            background-color: lightgray;
-            width: 400px;
-            border-radius: 8px;
-
-        }
-
-        .whol {
-            /* display: flex;
-            justify-content: center;
-            flex-direction: column;
-            align-items: center; */
-        }
-
-        input {
-            height: 30px;
-            border-radius: 3px;
-            border: none;
-            outline: none;
-        }
-    </style>
+    <title>Update Employee</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
 </head>
 
-<body>
+<body class="bg-light">
 
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-md-7 col-lg-6">
+                <div class="card shadow-sm">
+                    <div class="card-header bg-primary text-white">
+                        <h4 class="mb-0">Update Employee</h4>
+                    </div>
+                    <div class="card-body p-4">
 
-    <div class="whol">
+                        <?php if (session()->getFlashdata('errors')): ?>
+                            <div class="alert alert-danger">
+                                <ul class="mb-0">
+                                    <?php foreach (session()->getFlashdata('errors') as $error): ?>
+                                        <li><?= esc($error) ?></li>
+                                    <?php endforeach; ?>
+                                </ul>
+                            </div>
+                        <?php endif; ?>
 
+                        <form action="<?= base_url('employee/update/' . $employee['employee_internal_code']) ?>" method="POST">
+                            <?= csrf_field() ?>
 
-        <div class="head">
-            <h1>Update Employee</h1>
-        </div><br>
-        <div class="bod">
+                            <div class="mb-3">
+                                <label for="employee_name" class="form-label">Name</label>
+                                <input type="text" class="form-control" name="employee_name" id="employee_name"
+                                    value="<?= esc(old('employee_name', $employee['employee_name'])) ?>" placeholder="Enter the Name" required>
+                            </div>
 
-            <form action="<?= base_url('employee/update/' . $employee['employee_id']) ?>" method="POST">
-                <?= csrf_field() ?>
+                            <div class="mb-3">
+                                <label for="employee_email" class="form-label">Email</label>
+                                <input type="email" class="form-control" name="employee_email" id="employee_email"
+                                    value="<?= esc(old('employee_email', $employee['employee_email'])) ?>" placeholder="Enter the Email" required>
+                            </div>
 
+                            <div class="mb-3">
+                                <label for="employee_phone" class="form-label">Phone</label>
+                                <input type="text" class="form-control" name="employee_phone" id="employee_phone"
+                                    value="<?= esc(old('employee_phone', $employee['employee_phone'])) ?>" placeholder="Enter the Phone number" required>
+                            </div>
 
-                <table>
+                            <div class="mb-3">
+                                <label for="employee_designation" class="form-label">Designation</label>
+                                <input type="text" class="form-control" name="employee_designation" id="employee_designation"
+                                    value="<?= esc(old('employee_designation', $employee['employee_designation'])) ?>" placeholder="Enter the designation" required>
+                            </div>
 
-                    <tr>
-                        <td><label for="employee_name">NAME </label></td>
-                        <td><input type="text" class="form" name="employee_name" id="employee_name" value="<?= $employee['employee_name'] ?>"
-                                placeholder="Enter the Name"></td>
-                    </tr>
-                    <tr>
-                        <td><label for="employee_email">EMAIL </label></td>
-                        <td><input type="email" class="form" name="employee_email" id="employee_email" value="<?= $employee['employee_email'] ?>"
-                                placeholder="Enter the Email"></td>
-                    </tr>
-                    <tr>
-                        <td><label for="employee_phone">PHONE </label></td>
-                        <td><input type="text" class="form" name="employee_phone" id="employee_phone" value="<?= $employee['employee_phone'] ?>"
-                                placeholder="Enter the Phone number"></td>
-                    </tr>
-                    <tr>
-                        <td><label for="employee_designation">DESIGNATION </label></td>
-                        <td><input type="text" class="form" name="employee_designation" id="employee_designation"
-                                value="<?= $employee['employee_designation'] ?>" placeholder="Enter the designation"></td>
-                    </tr>
-                    <tr>
-                        <td><label for="employee_salary">SALARY </label></td>
-                        <td><input type="number" class="form" name="employee_salary" id="employee_salary"
-                                value="<?= $employee['employee_salary'] ?>" placeholder="Enter the Salary">
-                        </td>
-                    </tr>
-                    <tr>
-                        <td><label for="employee_access_level">ACCESS LEVEL </label></td>
-                        <td><input type="text" list="acl" class="form" name="employee_access_level" id="employee_access_level"
-                                value="<?= $employee['employee_access_level'] ?>" placeholder="Give the access">
-                            <datalist id="acl">
-                                <option value="admin">
-                                <option value="manager">
-                                <option value="employee">
-                            </datalist>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td><label for="employee_status">STATUS </label></td>
-                        <td><input type="text" list="sta" class="form" name="employee_status" id="employee_status"
-                                value="<?= $employee['employee_status'] ?>" placeholder="Enter the Status">
-                            <datalist id="sta">
-                                <option value="active">
-                                <option value="inactive">
-                            </datalist>
-                        </td>
-                    </tr>
+                            <div class="mb-3">
+                                <label for="employee_salary" class="form-label">Salary</label>
+                                <input type="number" class="form-control" name="employee_salary" id="employee_salary"
+                                    value="<?= esc(old('employee_salary', $employee['employee_salary'])) ?>" placeholder="Enter the Salary" required>
+                            </div>
 
-                    <tr>
-                        <td></td>
-                        <td><button>Update Data</button>
-                            <a href="<?= base_url('employee') ?>">Back</a>
-                        </td>
-                    </tr>
-                </table>
+                            <?php $accessLevel = old('employee_access_level', $employee['employee_access_level']); ?>
+                            <div class="mb-3">
+                                <label for="employee_access_level" class="form-label">Access Level</label>
+                                <select class="form-select" id="employee_access_level" name="employee_access_level" required>
+                                    <option value="" disabled <?= $accessLevel ? '' : 'selected' ?>>Select access level</option>
+                                    <option value="admin" <?= $accessLevel === 'admin' ? 'selected' : '' ?>>admin</option>
+                                    <option value="manager" <?= $accessLevel === 'manager' ? 'selected' : '' ?>>manager</option>
+                                    <option value="employee" <?= $accessLevel === 'employee' ? 'selected' : '' ?>>employee</option>
+                                </select>
+                            </div>
 
-            </form>
+                            <?php $status = old('employee_status', $employee['employee_status']); ?>
+                            <div class="mb-4">
+                                <label for="employee_status" class="form-label">Status</label>
+                                <select class="form-select" id="employee_status" name="employee_status" required>
+                                    <option value="" disabled <?= $status ? '' : 'selected' ?>>Select status</option>
+                                    <option value="active" <?= $status === 'active' ? 'selected' : '' ?>>active</option>
+                                    <option value="inactive" <?= $status === 'inactive' ? 'selected' : '' ?>>inactive</option>
+                                </select>
+                            </div>
 
+                            <div class="d-flex gap-2">
+                                <button type="submit" class="btn btn-primary">Update Data</button>
+                                <a href="<?= base_url('employee') ?>" class="btn btn-secondary">Back</a>
+                            </div>
+                        </form>
+
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
 
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+        crossorigin="anonymous"></script>
 </body>
 
 </html>
