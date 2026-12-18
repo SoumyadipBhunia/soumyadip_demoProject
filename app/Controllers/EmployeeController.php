@@ -23,13 +23,13 @@ class EmployeeController extends BaseController
 
 
         $rules = [
-            'name' => 'required|min_length[3]|max_length[100]',
-            'email' => 'required|valid_email|is_unique[employeedata.email]',
-            'phone' => 'required|numeric|min_length[10]|max_length[15]',
-            'designation' => 'required|max_length[100]',
-            'salary' => 'required|numeric',
-            'access_level' => 'required',
-            'status' => 'required',
+            'employee_name' => 'required|min_length[3]|max_length[100]',
+            'employee_email' => 'required|valid_email|is_unique[employees.employee_email]',
+            'employee_phone' => 'required|numeric|min_length[10]|max_length[15]',
+            'employee_designation' => 'required|max_length[100]',
+            'employee_salary' => 'required|numeric',
+            'employee_access_level' => 'required',
+            'employee_status' => 'required',
         ];
 
         if (!$this->validate($rules)) {
@@ -42,13 +42,13 @@ class EmployeeController extends BaseController
 
 
         $data = [
-            'name' => $this->request->getPost('name'),
-            'email' => $this->request->getPost('email'),
-            'phone' => $this->request->getPost('phone'),
-            'designation' => $this->request->getPost('designation'),
-            'salary' => $this->request->getPost('salary'),
-            'access_level' => $this->request->getPost('access_level'),
-            'status' => $this->request->getPost('status'),
+            'employee_name' => $this->request->getPost('employee_name'),
+            'employee_email' => $this->request->getPost('employee_email'),
+            'employee_phone' => $this->request->getPost('employee_phone'),
+            'employee_designation' => $this->request->getPost('employee_designation'),
+            'employee_salary' => $this->request->getPost('employee_salary'),
+            'employee_access_level' => $this->request->getPost('employee_access_level'),
+            'employee_status' => $this->request->getPost('employee_status'),
         ];
 
         $employee->save($data);
@@ -68,13 +68,13 @@ class EmployeeController extends BaseController
 
 
         $rules = [
-            'name' => 'required|min_length[3]|max_length[100]',
-            'email' => 'required|valid_email',
-            'phone' => 'required|numeric|min_length[10]|max_length[15]',
-            'designation' => 'required|max_length[100]',
-            'salary' => 'required|numeric',
-            'access_level' => 'required',
-            'status' => 'required',
+            'employee_name' => 'required|min_length[3]|max_length[100]',
+            'employee_email' => 'required|valid_email',
+            'employee_phone' => 'required|numeric|min_length[10]|max_length[15]',
+            'employee_designation' => 'required|max_length[100]',
+            'employee_salary' => 'required|numeric',
+            'employee_access_level' => 'required',
+            'employee_status' => 'required',
         ];
 
         if (!$this->validate($rules)) {
@@ -85,13 +85,13 @@ class EmployeeController extends BaseController
         $employee = new EmployeeModel();
 
         $data = [
-            'name' => $this->request->getPost('name'),
-            'email' => $this->request->getPost('email'),
-            'phone' => $this->request->getPost('phone'),
-            'designation' => $this->request->getPost('designation'),
-            'salary' => $this->request->getPost('salary'),
-            'access_level' => $this->request->getPost('access_level'),
-            'status' => $this->request->getPost('status'),
+            'employee_name' => $this->request->getPost('employee_name'),
+            'employee_email' => $this->request->getPost('employee_email'),
+            'employee_phone' => $this->request->getPost('employee_phone'),
+            'employee_designation' => $this->request->getPost('employee_designation'),
+            'employee_salary' => $this->request->getPost('employee_salary'),
+            'employee_access_level' => $this->request->getPost('employee_access_level'),
+            'employee_status' => $this->request->getPost('employee_status'),
 
 
         ];

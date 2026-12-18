@@ -100,7 +100,7 @@
     <table class="">
         <thead>
             <tr>
-                <th>Id</th>
+                <th>EMPLOYEE ID</th>
                 <th>NAME</th>
                 <th>EMAIL</th>
                 <th>PHONE</th>
@@ -115,18 +115,18 @@
         <tbody>
             <?php foreach ($employee as $row): ?>
                 <tr>
-                    <td><?= $row['id'] ?></td>
-                    <td><?= $row['name'] ?></td>
-                    <td><?= $row['email'] ?></td>
-                    <td><?= $row['phone'] ?></td>
-                    <td><?= $row['designation'] ?></td>
-                    <td><?= $row['salary'] ?></td>
-                    <td><?= $row['access_level'] ?></td>
-                    <td><?= $row['status'] ?></td>
+                    <td><?= $row['employee_id'] ?></td>
+                    <td><?= $row['employee_name'] ?></td>
+                    <td><?= $row['employee_email'] ?></td>
+                    <td><?= $row['employee_phone'] ?></td>
+                    <td><?= $row['employee_designation'] ?></td>
+                    <td><?= $row['employee_salary'] ?></td>
+                    <td><?= $row['employee_access_level'] ?></td>
+                    <td><?= $row['employee_status'] ?></td>
                     <td><?= $row['created_at'] ?></td>
                     <td>
-                        <a href="<?= base_url('employee/edit/' . $row['id']) ?>" id="upbtn">Update</a>
-                        <form action="<?= base_url('employee/delete/' . $row['id']) ?>" method="post" style="display:inline"
+                        <a href="<?= base_url('employee/edit/' . $row['employee_id']) ?>" id="upbtn">Update</a>
+                        <form action="<?= base_url('employee/delete/' . $row['employee_id']) ?>" method="post" style="display:inline"
                             onsubmit="return confirm('Are sure you want to delete the employee?');">
                             <?= csrf_field() ?>
                             <button type="submit">Delete</button>

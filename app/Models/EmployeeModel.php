@@ -5,16 +5,16 @@ use CodeIgniter\Model;
 class EmployeeModel extends Model
 {
 
-    protected $table = 'employeedata';
-    protected $primaryKey = 'id';
+    protected $table = 'employees';
+    protected $primaryKey = 'employee_id';
     protected $allowedFields = [
-        'name',
-        'email',
-        'phone',
-        'designation',
-        'salary',
-        'access_level',
-        'status',
+        'employee_name',
+        'employee_email',
+        'employee_phone',
+        'employee_designation',
+        'employee_salary',
+        'employee_access_level',
+        'employee_status',
         'created_at',
     ];
 

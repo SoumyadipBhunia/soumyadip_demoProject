@@ -99,35 +99,35 @@
 
                 <table>
                     <tr>
-                        <td> <label for="name">NAME </label></td>
-                        <td><input type="text" class="form" name="name" id="name" placeholder="Enter the Name" required>
+                        <td> <label for="employee_name">NAME </label></td>
+                        <td><input type="text" class="form" name="employee_name" id="employee_name" placeholder="Enter the Name" required>
                         </td>
                     </tr>
                     <tr>
-                        <td><label for="email">EMAIL </label></td>
-                        <td><input type="email" class="form" name="email" id="email" placeholder="Enter the Email"
+                        <td><label for="employee_email">EMAIL </label></td>
+                        <td><input type="email" class="form" name="employee_email" id="employee_email" placeholder="Enter the Email"
                                 required></td>
                     </tr>
                     <tr>
-                        <td><label for="phone">PHONE </label></td>
-                        <td><input type="text" class="form" name="phone" id="phone" placeholder="Enter the Phone number"
+                        <td><label for="employee_phone">PHONE </label></td>
+                        <td><input type="text" class="form" name="employee_phone" id="employee_phone" placeholder="Enter the Phone number"
                                 required>
                         </td>
                     </tr>
                     <tr>
-                        <td><label for="designation">DESIGNATION </label></td>
-                        <td><input type="text" class="form" name="designation" id="designation"
+                        <td><label for="employee_designation">DESIGNATION </label></td>
+                        <td><input type="text" class="form" name="employee_designation" id="employee_designation"
                                 placeholder="Enter the designation" required></td>
                     </tr>
                     <tr>
-                        <td><label for="salary">SALARY </label></td>
-                        <td><input type="number" class="form" name="salary" id="salary" placeholder="Enter the Salary"
+                        <td><label for="employee_salary">SALARY </label></td>
+                        <td><input type="number" class="form" name="employee_salary" id="employee_salary" placeholder="Enter the Salary"
                                 required>
                         </td>
                     </tr>
                     <tr>
-                        <td><label for="access_level">ACCESS LEVEL </label></td>
-                        <td><input type="text" list="acl" class="form" id="access_level" name="access_level"
+                        <td><label for="employee_access_level">ACCESS LEVEL </label></td>
+                        <td><input type="text" list="acl" class="form" id="employee_access_level" name="employee_access_level"
                                 placeholder="Give the access" required>
                             <datalist id="acl">
                                 <option value="admin">
@@ -137,8 +137,8 @@
                         </td>
                     </tr>
                     <tr>
-                        <td><label for="status">STATUS </label></td>
-                        <td><input type="text" class="form" list="sta" name="status" id="status"
+                        <td><label for="employee_status">STATUS </label></td>
+                        <td><input type="text" class="form" list="sta" name="employee_status" id="employee_status"
                                 placeholder="Enter the Status" required>
                             <datalist id="sta">
                                 <option value="active">

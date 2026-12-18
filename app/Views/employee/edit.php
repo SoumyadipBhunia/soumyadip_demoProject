@@ -92,42 +92,42 @@
         </div><br>
         <div class="bod">
 
-            <form action="<?= base_url('employee/update/' . $employee['id']) ?>" method="POST">
+            <form action="<?= base_url('employee/update/' . $employee['employee_id']) ?>" method="POST">
                 <?= csrf_field() ?>
 
 
                 <table>
 
                     <tr>
-                        <td><label for="name">NAME </label></td>
-                        <td><input type="text" class="form" name="name" id="name" value="<?= $employee['name'] ?>"
+                        <td><label for="employee_name">NAME </label></td>
+                        <td><input type="text" class="form" name="employee_name" id="employee_name" value="<?= $employee['employee_name'] ?>"
                                 placeholder="Enter the Name"></td>
                     </tr>
                     <tr>
-                        <td><label for="email">EMAIL </label></td>
-                        <td><input type="email" class="form" name="email" id="email" value="<?= $employee['email'] ?>"
+                        <td><label for="employee_email">EMAIL </label></td>
+                        <td><input type="email" class="form" name="employee_email" id="employee_email" value="<?= $employee['employee_email'] ?>"
                                 placeholder="Enter the Email"></td>
                     </tr>
                     <tr>
-                        <td><label for="name">PHONE </label></td>
-                        <td><input type="text" class="form" name="phone" value="<?= $employee['phone'] ?>"
+                        <td><label for="employee_phone">PHONE </label></td>
+                        <td><input type="text" class="form" name="employee_phone" id="employee_phone" value="<?= $employee['employee_phone'] ?>"
                                 placeholder="Enter the Phone number"></td>
                     </tr>
                     <tr>
-                        <td><label for="phone">DESIGNATION </label></td>
-                        <td><input type="text" class="form" name="designation" id="phone"
-                                value="<?= $employee['designation'] ?>" placeholder="Enter the designation"></td>
+                        <td><label for="employee_designation">DESIGNATION </label></td>
+                        <td><input type="text" class="form" name="employee_designation" id="employee_designation"
+                                value="<?= $employee['employee_designation'] ?>" placeholder="Enter the designation"></td>
                     </tr>
                     <tr>
-                        <td><label for="salary">SALARY </label></td>
-                        <td><input type="number" class="form" name="salary" id="salary"
-                                value="<?= $employee['salary'] ?>" placeholder="Enter the Salary">
+                        <td><label for="employee_salary">SALARY </label></td>
+                        <td><input type="number" class="form" name="employee_salary" id="employee_salary"
+                                value="<?= $employee['employee_salary'] ?>" placeholder="Enter the Salary">
                         </td>
                     </tr>
                     <tr>
-                        <td><label for="access_level">ACCESS LEVEL </label></td>
-                        <td><input type="text" list="acl" class="form" name="access_level" id="access_level"
-                                value="<?= $employee['access_level'] ?>" placeholder="Give the access">
+                        <td><label for="employee_access_level">ACCESS LEVEL </label></td>
+                        <td><input type="text" list="acl" class="form" name="employee_access_level" id="employee_access_level"
+                                value="<?= $employee['employee_access_level'] ?>" placeholder="Give the access">
                             <datalist id="acl">
                                 <option value="admin">
                                 <option value="manager">
@@ -136,9 +136,9 @@
                         </td>
                     </tr>
                     <tr>
-                        <td><label for="status">STATUS </label></td>
-                        <td><input type="text" list="sta" class="form" name="status" id="status"
-                                value="<?= $employee['status'] ?>" placeholder="Enter the Status">
+                        <td><label for="employee_status">STATUS </label></td>
+                        <td><input type="text" list="sta" class="form" name="employee_status" id="employee_status"
+                                value="<?= $employee['employee_status'] ?>" placeholder="Enter the Status">
                             <datalist id="sta">
                                 <option value="active">
                                 <option value="inactive">
