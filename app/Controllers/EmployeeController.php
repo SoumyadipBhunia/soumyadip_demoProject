@@ -26,7 +26,7 @@ class EmployeeController extends BaseController
         $rules = [
             'employee_name' => 'required|min_length[3]|max_length[100]',
             'employee_email' => 'required|valid_email|is_unique[employees.employee_email]',
-            'employee_phone' => 'required|numeric|min_length[10]|max_length[15]',
+            'employee_phone' => 'required|numeric|min_length[10]|max_length[10]',
             'employee_designation' => 'required|max_length[100]',
             'employee_salary' => 'required|numeric',
             'employee_access_level' => 'required',
@@ -80,7 +80,7 @@ class EmployeeController extends BaseController
         $rules = [
             'employee_name' => 'required|min_length[3]|max_length[100]',
             'employee_email' => 'required|valid_email',
-            'employee_phone' => 'required|numeric|min_length[10]|max_length[15]',
+            'employee_phone' => 'required|numeric|min_length[10]|max_length[10]',
             'employee_designation' => 'required|max_length[100]',
             'employee_salary' => 'required|numeric',
             'employee_access_level' => 'required',
@@ -115,6 +115,7 @@ class EmployeeController extends BaseController
         }
 
         $employee->delete($code);
+        $employee->update($code, ['employee_status' => 'inactive']);
         return redirect()->to(base_url('employee'))->with('status', 'Employee Deleted successfully');
     }
 

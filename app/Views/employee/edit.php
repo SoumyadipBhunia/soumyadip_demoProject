@@ -30,47 +30,58 @@
                             </div>
                         <?php endif; ?>
 
-                        <form action="<?= base_url('employee/update/' . $employee['employee_internal_code']) ?>" method="POST">
+                        <form action="<?= base_url('employee/update/' . $employee['employee_internal_code']) ?>"
+                            method="POST">
                             <?= csrf_field() ?>
 
                             <div class="mb-3">
                                 <label for="employee_name" class="form-label">Name</label>
                                 <input type="text" class="form-control" name="employee_name" id="employee_name"
-                                    value="<?= esc(old('employee_name', $employee['employee_name'])) ?>" placeholder="Enter the Name" required>
+                                    value="<?= esc(old('employee_name', $employee['employee_name'])) ?>"
+                                    placeholder="Enter the Name" required>
                             </div>
 
                             <div class="mb-3">
                                 <label for="employee_email" class="form-label">Email</label>
                                 <input type="email" class="form-control" name="employee_email" id="employee_email"
-                                    value="<?= esc(old('employee_email', $employee['employee_email'])) ?>" placeholder="Enter the Email" required>
+                                    value="<?= esc(old('employee_email', $employee['employee_email'])) ?>"
+                                    placeholder="Enter the Email" required>
                             </div>
 
                             <div class="mb-3">
                                 <label for="employee_phone" class="form-label">Phone</label>
                                 <input type="text" class="form-control" name="employee_phone" id="employee_phone"
-                                    value="<?= esc(old('employee_phone', $employee['employee_phone'])) ?>" placeholder="Enter the Phone number" required>
+                                    value="<?= esc(old('employee_phone', $employee['employee_phone'])) ?>"
+                                    placeholder="Enter the Phone number" required minlength="10" maxlength="10">
                             </div>
 
                             <div class="mb-3">
                                 <label for="employee_designation" class="form-label">Designation</label>
-                                <input type="text" class="form-control" name="employee_designation" id="employee_designation"
-                                    value="<?= esc(old('employee_designation', $employee['employee_designation'])) ?>" placeholder="Enter the designation" required>
+                                <input type="text" class="form-control" name="employee_designation"
+                                    id="employee_designation"
+                                    value="<?= esc(old('employee_designation', $employee['employee_designation'])) ?>"
+                                    placeholder="Enter the designation" required>
                             </div>
 
                             <div class="mb-3">
                                 <label for="employee_salary" class="form-label">Salary</label>
                                 <input type="number" class="form-control" name="employee_salary" id="employee_salary"
-                                    value="<?= esc(old('employee_salary', $employee['employee_salary'])) ?>" placeholder="Enter the Salary" required>
+                                    value="<?= esc(old('employee_salary', $employee['employee_salary'])) ?>"
+                                    placeholder="Enter the Salary" required>
                             </div>
 
                             <?php $accessLevel = old('employee_access_level', $employee['employee_access_level']); ?>
                             <div class="mb-3">
                                 <label for="employee_access_level" class="form-label">Access Level</label>
-                                <select class="form-select" id="employee_access_level" name="employee_access_level" required>
-                                    <option value="" disabled <?= $accessLevel ? '' : 'selected' ?>>Select access level</option>
+                                <select class="form-select" id="employee_access_level" name="employee_access_level"
+                                    required>
+                                    <option value="" disabled <?= $accessLevel ? '' : 'selected' ?>>Select access level
+                                    </option>
                                     <option value="admin" <?= $accessLevel === 'admin' ? 'selected' : '' ?>>admin</option>
-                                    <option value="manager" <?= $accessLevel === 'manager' ? 'selected' : '' ?>>manager</option>
-                                    <option value="employee" <?= $accessLevel === 'employee' ? 'selected' : '' ?>>employee</option>
+                                    <option value="manager" <?= $accessLevel === 'manager' ? 'selected' : '' ?>>manager
+                                    </option>
+                                    <option value="employee" <?= $accessLevel === 'employee' ? 'selected' : '' ?>>employee
+                                    </option>
                                 </select>
                             </div>
 
@@ -80,7 +91,8 @@
                                 <select class="form-select" id="employee_status" name="employee_status" required>
                                     <option value="" disabled <?= $status ? '' : 'selected' ?>>Select status</option>
                                     <option value="active" <?= $status === 'active' ? 'selected' : '' ?>>active</option>
-                                    <option value="inactive" <?= $status === 'inactive' ? 'selected' : '' ?>>inactive</option>
+                                    <option value="inactive" <?= $status === 'inactive' ? 'selected' : '' ?>>inactive
+                                    </option>
                                 </select>
                             </div>
 

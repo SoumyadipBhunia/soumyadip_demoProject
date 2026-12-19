@@ -8,6 +8,9 @@ class EmployeeModel extends Model
     protected $table = 'employees';
     protected $primaryKey = 'employee_internal_code';
     protected $useAutoIncrement = false;
+
+    protected $useSoftDeletes = true;
+
     protected $allowedFields = [
         'employee_internal_code',
         'employee_name',

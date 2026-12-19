@@ -49,13 +49,15 @@
                             <div class="mb-3">
                                 <label for="employee_phone" class="form-label">Phone</label>
                                 <input type="text" class="form-control" name="employee_phone" id="employee_phone"
-                                    value="<?= esc(old('employee_phone')) ?>" placeholder="Enter the Phone number" required>
+                                    value="<?= esc(old('employee_phone')) ?>" placeholder="Enter the Phone number"
+                                    required minlength="10" maxlength="10">
                             </div>
 
                             <div class="mb-3">
                                 <label for="employee_designation" class="form-label">Designation</label>
-                                <input type="text" class="form-control" name="employee_designation" id="employee_designation"
-                                    value="<?= esc(old('employee_designation')) ?>" placeholder="Enter the designation" required>
+                                <input type="text" class="form-control" name="employee_designation"
+                                    id="employee_designation" value="<?= esc(old('employee_designation')) ?>"
+                                    placeholder="Enter the designation" required>
                             </div>
 
                             <div class="mb-3">
@@ -66,8 +68,10 @@
 
                             <div class="mb-3">
                                 <label for="employee_access_level" class="form-label">Access Level</label>
-                                <select class="form-select" id="employee_access_level" name="employee_access_level" required>
-                                    <option value="" disabled <?= old('employee_access_level') ? '' : 'selected' ?>>Select access level</option>
+                                <select class="form-select" id="employee_access_level" name="employee_access_level"
+                                    required>
+                                    <option value="" disabled <?= old('employee_access_level') ? '' : 'selected' ?>>
+                                        Select access level</option>
                                     <option value="admin" <?= old('employee_access_level') === 'admin' ? 'selected' : '' ?>>admin</option>
                                     <option value="manager" <?= old('employee_access_level') === 'manager' ? 'selected' : '' ?>>manager</option>
                                     <option value="employee" <?= old('employee_access_level') === 'employee' ? 'selected' : '' ?>>employee</option>
@@ -77,8 +81,10 @@
                             <div class="mb-4">
                                 <label for="employee_status" class="form-label">Status</label>
                                 <select class="form-select" id="employee_status" name="employee_status" required>
-                                    <option value="" disabled <?= old('employee_status') ? '' : 'selected' ?>>Select status</option>
-                                    <option value="active" <?= old('employee_status') === 'active' ? 'selected' : '' ?>>active</option>
+                                    <option value="" disabled <?= old('employee_status') ? '' : 'selected' ?>>Select
+                                        status</option>
+                                    <option value="active" <?= old('employee_status') === 'active' ? 'selected' : '' ?>>
+                                        active</option>
                                     <option value="inactive" <?= old('employee_status') === 'inactive' ? 'selected' : '' ?>>inactive</option>
                                 </select>
                             </div>
