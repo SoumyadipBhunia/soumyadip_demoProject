@@ -114,8 +114,8 @@ class EmployeeController extends BaseController
             throw PageNotFoundException::forPageNotFound('Employee not found.');
         }
 
-        $employee->delete($code);
         $employee->update($code, ['employee_status' => 'inactive']);
+        $employee->delete($code);
         return redirect()->to(base_url('employee'))->with('status', 'Employee Deleted successfully');
     }
 
@@ -123,7 +123,7 @@ class EmployeeController extends BaseController
     {
         do {
             $code = 'emp-' . bin2hex(random_bytes(4));
-        } while ($employee->find($code) !== null);
+        } while ($employee->withDeleted()->find($code) !== null);
 
         return $code;
     }
