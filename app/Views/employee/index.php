@@ -154,6 +154,7 @@
                             <th>ACCESS LEVEL</th>
                             <th>STATUS</th>
                             <th>CREATED AT</th>
+                            <th>UPDATED AT</th>
                             <th>ACTION</th>
                         </tr>
                     </thead>
@@ -175,6 +176,7 @@
                                         </span>
                                     </td>
                                     <td><?= esc($row['created_at']) ?></td>
+                                    <td><?= !empty($row['updated_at']) ? esc($row['updated_at']) : '-' ?></td>
                                     <td>
                                         <div class="action-group">
                                             <a href="<?= base_url('employee/edit/' . $row['employee_internal_code']) ?>"
@@ -190,7 +192,7 @@
                             <?php endforeach; ?>
                         <?php else: ?>
                             <tr>
-                                <td colspan="11" class="text-center text-muted py-4">No employees found.</td>
+                                <td colspan="12" class="text-center text-muted py-4">No employees found.</td>
                             </tr>
                         <?php endif; ?>
                     </tbody>

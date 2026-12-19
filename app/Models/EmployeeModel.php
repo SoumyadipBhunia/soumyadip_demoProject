@@ -18,6 +18,7 @@ class EmployeeModel extends Model
         'employee_access_level',
         'employee_status',
         'created_at',
+        'updated_at',
     ];
 
 
