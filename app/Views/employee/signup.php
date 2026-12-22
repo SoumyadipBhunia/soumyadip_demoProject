@@ -54,8 +54,9 @@
 
                             <div class="mb-3">
                                 <label for="phone" class="form-label">Phone</label>
-                                <input type="number" class="form-control" name="phone" id="phone"
-                                    value="<?= esc(old('phone')) ?>" placeholder="Enter the Phone Number" required>
+                                <input type="text" class="form-control" name="phone" id="phone"
+                                    value="<?= esc(old('phone')) ?>" minlength="10" maxlength="10"
+                                    placeholder="Enter the Phone Number" required>
                             </div>
 
                             <div class="mb-3">
@@ -72,7 +73,8 @@
 
                             <div class="d-grid gap-2 d-sm-flex justify-content-sm-between">
                                 <button type="submit" class="btn btn-primary flex-sm-grow-1">Submit Data</button>
-                                <a href="<?= base_url('login') ?>" class="btn btn-outline-secondary flex-sm-grow-1">Back</a>
+                                <a href="<?= base_url('login') ?>"
+                                    class="btn btn-outline-secondary flex-sm-grow-1">Back</a>
                             </div>
                         </form>
 

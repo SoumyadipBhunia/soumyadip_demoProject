@@ -66,6 +66,7 @@
                             <div class="mb-3">
                                 <label for="employee_salary" class="form-label">Salary</label>
                                 <input type="number" class="form-control" name="employee_salary" id="employee_salary"
+                                    min="0" step="any" inputmode="decimal"
                                     value="<?= esc(old('employee_salary', $employee['employee_salary'])) ?>"
                                     placeholder="Enter the Salary" required>
                             </div>

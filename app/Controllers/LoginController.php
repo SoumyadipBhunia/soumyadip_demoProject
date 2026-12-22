@@ -83,10 +83,10 @@ class LoginController extends BaseController
 
 
         $rules = [
-            'firstname' => 'required|min_length[3]|max_length[100]',
-            'lastname' => 'required|min_length[3]|max_length[100]',
+            'firstname' => 'required|alpha|min_length[1]|max_length[100]',
+            'lastname' => 'required|alpha|min_length[1]|max_length[100]',
             'email' => 'required|valid_email|is_unique[admins.email]',
-            'phone' => 'required|numeric|min_length[10]|max_length[15]|is_unique[admins.phone]',
+            'phone' => 'required|numeric|min_length[10]|max_length[10]|is_unique[admins.phone]',
             'password' => 'required|min_length[6]',
         ];
 

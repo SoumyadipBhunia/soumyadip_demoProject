@@ -24,19 +24,18 @@ class EmployeeController extends BaseController
 
 
         $rules = [
-            'employee_name' => 'required|min_length[3]|max_length[100]',
+            'employee_name' => 'required|alpha_space|min_length[1]|max_length[100]',
             'employee_email' => 'required|valid_email|is_unique[employees.employee_email]',
             'employee_phone' => 'required|numeric|min_length[10]|max_length[10]',
-            'employee_designation' => 'required|max_length[100]',
-            'employee_salary' => 'required|numeric',
-            'employee_access_level' => 'required',
-            'employee_status' => 'required',
+            'employee_designation' => 'required|alpha_space|max_length[100]',
+            'employee_salary' => 'required|decimal|greater_than[0]',
+            'employee_access_level' => 'required|in_list[admin,manager,employee]',
+            'employee_status' => 'required|in_list[active,inactive]',
         ];
 
         if (!$this->validate($rules)) {
             return redirect()->back()->withInput()->with('errors', $this->validator->getErrors());
         }
-
 
 
         $employee = new EmployeeModel();
@@ -78,13 +77,13 @@ class EmployeeController extends BaseController
         }
 
         $rules = [
-            'employee_name' => 'required|min_length[3]|max_length[100]',
+            'employee_name' => 'required|alpha_space|min_length[1]|max_length[100]',
             'employee_email' => 'required|valid_email',
             'employee_phone' => 'required|numeric|min_length[10]|max_length[10]',
-            'employee_designation' => 'required|max_length[100]',
-            'employee_salary' => 'required|numeric',
-            'employee_access_level' => 'required',
-            'employee_status' => 'required',
+            'employee_designation' => 'required|alpha_space|max_length[100]',
+            'employee_salary' => 'required|decimal|greater_than[0]',
+            'employee_access_level' => 'required|in_list[admin,manager,employee]',
+            'employee_status' => 'required|in_list[active,inactive]',
         ];
 
         if (!$this->validate($rules)) {
