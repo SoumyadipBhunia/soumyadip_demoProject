@@ -8,11 +8,14 @@ class EmployeeController extends BaseController
 {
 
     public function index()
-    {
-        $employee = new EmployeeModel();
-        $data['employee'] = $employee->findAll();
-        return view('employee/index', $data);
-    }
+{
+    $employee = new EmployeeModel();
+
+    $data['employee'] = $employee->orderBy('employee_id', 'DESC')->findAll();
+    
+    return view('employee/index', $data);
+}
+
 
     public function create()
     {

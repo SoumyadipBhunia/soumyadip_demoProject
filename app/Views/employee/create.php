@@ -54,7 +54,7 @@
                             </div>
 
                             <div class="mb-3">
-                                <label for="employee_designation" class="form-label">Access Level</label>
+                                <label for="employee_designation" class="form-label">Designation</label>
                                 <select class="form-select" id="employee_designation" name="employee_designation"
                                     required>
                                     <option value="" disabled <?= old('employee_designation') ? '' : 'selected' ?>>
