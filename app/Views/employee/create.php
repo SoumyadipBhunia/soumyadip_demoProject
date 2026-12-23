@@ -54,10 +54,34 @@
                             </div>
 
                             <div class="mb-3">
-                                <label for="employee_designation" class="form-label">Designation</label>
-                                <input type="text" class="form-control" name="employee_designation"
-                                    id="employee_designation" value="<?= esc(old('employee_designation')) ?>"
-                                    placeholder="Enter the designation" required>
+                                <label for="employee_designation" class="form-label">Access Level</label>
+                                <select class="form-select" id="employee_designation" name="employee_designation"
+                                    required>
+                                    <option value="" disabled <?= old('employee_designation') ? '' : 'selected' ?>>
+                                        Select employee designation</option>
+                                    <option value="Php Developer" <?= old('employee_designation') === 'Php Developer' ? 'selected' : '' ?>>
+                                        Php Developer</option>
+                                    <option value="Frontend Developer" <?= old('employee_designation') === 'Frontend Developer' ? 'selected' : '' ?>>
+                                        Frontend Developer</option>
+                                    <option value="Backend Developer" <?= old('employee_designation') === 'Backend Developer' ? 'selected' : '' ?>>
+                                        Backend Developer</option>
+                                    <option value="Full Stack Developer" <?= old('employee_designation') === 'Full Stack Developer' ? 'selected' : '' ?>>
+                                        Full Stack Developer</option>
+                                    <option value="Senior Developer" <?= old('employee_designation') === 'Senior Developer' ? 'selected' : '' ?>>
+                                        Senior Developer</option>
+                                    <option value="Developer" <?= old('employee_designation') === 'Developer' ? 'selected' : '' ?>>
+                                        Developer</option>
+                                    <option value="Junior Developer" <?= old('employee_designation') === 'Junior Developer' ? 'selected' : '' ?>>
+                                        Junior Developer</option>
+                                    <option value="Tester" <?= old('employee_designation') === 'Tester' ? 'selected' : '' ?>>
+                                        Tester</option>
+                                    <option value="Management" <?= old('employee_designation') === 'Management' ? 'selected' : '' ?>>
+                                        Management</option>
+                                    <option value="Intern" <?= old('employee_designation') === 'Intern' ? 'selected' : '' ?>>
+                                        Intern</option>
+                                    <option value="Team Lead" <?= old('employee_designation') === 'Team Lead' ? 'selected' : '' ?>>
+                                        Team Lead</option>
+                                </select>
                             </div>
 
                             <div class="mb-3">

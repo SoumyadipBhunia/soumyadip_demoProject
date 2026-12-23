@@ -27,7 +27,7 @@ class EmployeeController extends BaseController
             'employee_name' => 'required|alpha_space|min_length[1]|max_length[100]',
             'employee_email' => 'required|valid_email|is_unique[employees.employee_email]',
             'employee_phone' => 'required|numeric|min_length[10]|max_length[10]',
-            'employee_designation' => 'required|alpha_space|max_length[100]',
+            'employee_designation' => 'required|in_list[Php Developer,Frontend Developer,Backend Developer,Full Stack Developer,Developer,Senior Developer,Junior Developer,Tester,Management,Intern,Team Lead]',
             'employee_salary' => 'required|decimal|greater_than[0]',
             'employee_access_level' => 'required|in_list[admin,manager,employee]',
             'employee_status' => 'required|in_list[active,inactive]',
@@ -78,9 +78,9 @@ class EmployeeController extends BaseController
 
         $rules = [
             'employee_name' => 'required|alpha_space|min_length[1]|max_length[100]',
-            'employee_email' => 'required|valid_email',
+            'employee_email' => 'required|valid_email|',
             'employee_phone' => 'required|numeric|min_length[10]|max_length[10]',
-            'employee_designation' => 'required|alpha_space|max_length[100]',
+            'employee_designation' => 'required|in_list[Php Developer,Frontend Developer,Backend Developer,Full Stack Developer,Developer,Senior Developer,Junior Developer,Tester,Management,Intern,Team Lead]',
             'employee_salary' => 'required|decimal|greater_than[0]',
             'employee_access_level' => 'required|in_list[admin,manager,employee]',
             'employee_status' => 'required|in_list[active,inactive]',
@@ -121,7 +121,7 @@ class EmployeeController extends BaseController
     private function generateInternalCode(EmployeeModel $employee): string
     {
         do {
-            $code = 'emp-' . bin2hex(random_bytes(4));
+            $code = 'SEHWH-' . bin2hex(random_bytes(4));
         } while ($employee->withDeleted()->find($code) !== null);
 
         return $code;
