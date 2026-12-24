@@ -12,6 +12,7 @@ class LoginModel extends Model
         'firstname',
         'lastname',
         'email',
+        'google_id',
         'phone',
         'password',
         'created_at',

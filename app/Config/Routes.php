@@ -13,6 +13,10 @@ $routes->post('signup-store', 'LoginController::signup_store');
 $routes->post('verify', 'LoginController::verify');
 $routes->get('logout', 'LoginController::logout');
 
+// Google OAuth Routes
+$routes->get('auth/google', 'LoginController::googleLogin');
+$routes->get('auth/google/callback', 'LoginController::googleCallback');
+
 // CRUD - Employee Data (protected by auth filter)
 $routes->group('', ['filter' => 'auth'], static function ($routes) {
     $routes->get('employee', 'EmployeeController::index');
