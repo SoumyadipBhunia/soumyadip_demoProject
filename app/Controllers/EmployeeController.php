@@ -8,13 +8,13 @@ class EmployeeController extends BaseController
 {
 
     public function index()
-{
-    $employee = new EmployeeModel();
+    {
+        $employee = new EmployeeModel();
 
-    $data['employee'] = $employee->orderBy('employee_id', 'DESC')->findAll();
-    
-    return view('employee/index', $data);
-}
+        $data['employee'] = $employee->orderBy('employee_id', 'DESC')->findAll();
+
+        return view('employee/index', $data);
+    }
 
 
     public function create()
@@ -56,6 +56,7 @@ class EmployeeController extends BaseController
         ];
 
         $employee->insert($data);
+
         return redirect()->to(base_url('employee'))->with('status', 'Employee Added successfully');
     }
 
@@ -123,11 +124,13 @@ class EmployeeController extends BaseController
 
     private function generateInternalCode(EmployeeModel $employee): string
     {
-        do {
-            $code = 'SEHWH-' . bin2hex(random_bytes(4));
-        } while ($employee->withDeleted()->find($code) !== null);
+        $lastEmployee = $employee->withDeleted()
+            ->selectMax('employee_id')
+            ->first();
 
-        return $code;
+        $nextId = ($lastEmployee['employee_id'] ?? 0) + 1;
+
+        return 'SEHWH-' . $nextId;
     }
 
 }
