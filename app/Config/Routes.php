@@ -17,6 +17,11 @@ $routes->get('logout', 'LoginController::logout');
 $routes->get('auth/google', 'LoginController::googleLogin');
 $routes->get('auth/google/callback', 'LoginController::googleCallback');
 
+// Set Password
+$routes->get('set-password', 'LoginController::setPassword');
+$routes->post('save-password', 'LoginController::savePassword');
+
+
 // CRUD - Employee Data (protected by auth filter)
 $routes->group('', ['filter' => 'auth'], static function ($routes) {
     $routes->get('employee', 'EmployeeController::index');

@@ -134,6 +134,9 @@
         <div class="page-header">
             <h1>Employee Data</h1>
             <div class="d-flex gap-2 flex-wrap">
+                <?php if (!session()->get('has_password')): ?>
+                    <a href="<?= base_url('set-password') ?>" class="btn btn-warning">Set Password</a>
+                <?php endif; ?>
                 <a href="<?= base_url('employee-add') ?>" class="btn btn-primary" id="ae">+ Add Employee</a>
                 <a href="<?= base_url('logout') ?>" class="btn btn-outline-danger">Logout</a>
             </div>
@@ -171,7 +174,8 @@
                                     <td><?= esc($row['employee_salary']) ?></td>
                                     <td><?= esc($row['employee_access_level']) ?></td>
                                     <td>
-                                        <span class="badge <?= ($row['employee_status'] ?? '') === 'active' ? 'bg-success' : 'bg-secondary' ?>">
+                                        <span
+                                            class="badge <?= ($row['employee_status'] ?? '') === 'active' ? 'bg-success' : 'bg-secondary' ?>">
                                             <?= esc($row['employee_status']) ?>
                                         </span>
                                     </td>
@@ -181,7 +185,8 @@
                                         <div class="action-group">
                                             <a href="<?= base_url('employee/edit/' . $row['employee_internal_code']) ?>"
                                                 class="btn btn-info btn-sm text-dark" id="upbtn">Update</a>
-                                            <form action="<?= base_url('employee/delete/' . $row['employee_internal_code']) ?>" method="post"
+                                            <form action="<?= base_url('employee/delete/' . $row['employee_internal_code']) ?>"
+                                                method="post"
                                                 onsubmit="return confirm('Are sure you want to delete the employee?');">
                                                 <?= csrf_field() ?>
                                                 <button type="submit" class="btn btn-danger btn-sm" id="debtn">Delete</button>

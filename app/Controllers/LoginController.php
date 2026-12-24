@@ -64,6 +64,7 @@ class LoginController extends BaseController
             'user_id' => $data['id'],
             'user_email' => $data['email'],
             'user_name' => trim(($data['firstname'] ?? '') . ' ' . ($data['lastname'] ?? '')),
+            'has_password' => true,
         ]);
 
         return redirect()->to(base_url('employee'));
@@ -167,6 +168,7 @@ class LoginController extends BaseController
                 }
                 $userId = $user['id'];
                 $fullName = trim(($user['firstname'] ?? $firstName) . ' ' . ($user['lastname'] ?? $lastName));
+                $hasPassword = !empty($user['password']);
             } else {
 
                 $userId = $userModel->insert([
@@ -176,6 +178,7 @@ class LoginController extends BaseController
                     'google_id' => $googleId,
                 ]);
                 $fullName = trim($firstName . ' ' . $lastName);
+                $hasPassword = false;
             }
 
 
@@ -184,6 +187,7 @@ class LoginController extends BaseController
                 'user_id' => $userId,
                 'user_email' => $email,
                 'user_name' => $fullName,
+                'has_password' => $hasPassword,
             ]);
 
             return redirect()->to(base_url('employee'));
@@ -193,4 +197,44 @@ class LoginController extends BaseController
         }
 
     }
+
+
+    public function setPassword()
+    {
+        if (!session()->get('isLoggedIn')) {
+            return redirect()->to(base_url('login'));
+        }
+
+        if (session()->get('has_password')) {
+            return redirect()->to(base_url('employee'));
+        }
+
+        return view('employee/set_password');
+    }
+
+    public function savePassword()
+    {
+        if (!session()->get('isLoggedIn')) {
+            return redirect()->to(base_url('login'));
+        }
+
+        $rules = [
+            'password' => 'required|min_length[6]',
+            'confirm_password' => 'required|matches[password]',
+        ];
+
+        if (!$this->validate($rules)) {
+            return redirect()->back()->with('errors', $this->validator->getErrors());
+        }
+
+        $userModel = new LoginModel();
+        $userModel->update(session()->get('user_id'), [
+            'password' => password_hash((string) $this->request->getPost('password'), PASSWORD_DEFAULT),
+        ]);
+
+        session()->set('has_password', true);
+
+        return redirect()->to(base_url('employee'))->with('status', 'Password set successfully.');
+    }
+
 }
