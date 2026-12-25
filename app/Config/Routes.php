@@ -21,6 +21,10 @@ $routes->get('auth/google/callback', 'LoginController::googleCallback');
 $routes->get('set-password', 'LoginController::setPassword');
 $routes->post('save-password', 'LoginController::savePassword');
 
+// FaceBook Login
+$routes->get('auth/facebook', 'LoginController::facebookLogin');
+$routes->get('auth/facebook/callback', 'LoginController::facebookCallback');
+
 
 // CRUD - Employee Data (protected by auth filter)
 $routes->group('', ['filter' => 'auth'], static function ($routes) {
